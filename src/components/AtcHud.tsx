@@ -37,6 +37,21 @@ function buildAltitudeSparkline(altitudeM: number): string {
   return pts.join(' ');
 }
 
+function ZuluClock() {
+  const [zulu, setZulu] = useState(
+    () => new Date().toLocaleTimeString('en-GB', { timeZone: 'UTC' }) + 'Z'
+  );
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setZulu(new Date().toLocaleTimeString('en-GB', { timeZone: 'UTC' }) + 'Z');
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return <span>UTC {zulu}</span>;
+}
+
 export function AtcHud({
   sectorId,
   onChangeSector,
@@ -53,9 +68,6 @@ export function AtcHud({
 }: AtcHudProps) {
   const [search, setSearch] = useState('');
   const [filterMode, setFilterMode] = useState<FlightFilter>('all');
-  const [zuluClock, setZuluClock] = useState(
-    () => new Date().toLocaleTimeString('en-GB', { timeZone: 'UTC' }) + 'Z'
-  );
 
   const { liveSchedule, loadingSchedule } = useFlightSchedule(selectedFlight);
 
@@ -73,13 +85,6 @@ export function AtcHud({
       }
     }
   }, [liveSchedule, onEnrichFlight, selectedFlight]);
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setZuluClock(new Date().toLocaleTimeString('en-GB', { timeZone: 'UTC' }) + 'Z');
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, []);
 
   const filteredFlights = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -172,7 +177,7 @@ export function AtcHud({
               <span className={hasLiveFeed ? 'text-[#22C55E]' : 'text-[#F59E0B]'}>
                 {hasLiveFeed ? 'LIVE' : 'SIMULATED'}
               </span>{' '}
-              · UTC {zuluClock} · SYNC {lastSync}
+              · <ZuluClock /> · SYNC {lastSync}
             </div>
           </div>
         </div>

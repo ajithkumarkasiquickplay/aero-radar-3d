@@ -62,14 +62,18 @@ export function useFlightSchedule(selectedFlight: FlightState | null) {
   const [schedule, setSchedule] = useState<AviationSchedule | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const selectedCallsign = selectedFlight?.callsign.trim().toUpperCase() ?? null;
+  const selectedCountry = selectedFlight?.originCountry ?? 'Unknown';
+  const selectedType = selectedFlight?.aircraftType ?? null;
+
   useEffect(() => {
-    if (!selectedFlight) {
+    if (!selectedCallsign) {
       setSchedule(null);
       setLoading(false);
       return;
     }
 
-    const callsign = selectedFlight.callsign.trim().toUpperCase();
+    const callsign = selectedCallsign;
     if (cacheRef.current.has(callsign)) {
       setSchedule(cacheRef.current.get(callsign) ?? null);
       setLoading(false);
@@ -124,13 +128,13 @@ export function useFlightSchedule(selectedFlight: FlightState | null) {
           airlineName:
             item.airline?.name && item.airline.name !== 'empty'
               ? item.airline.name
-              : selectedFlight.originCountry,
+              : selectedCountry,
           airlineCode: item.airline?.iata || item.airline?.icao || '--',
           flightNumber: item.flight?.iata || item.flight?.icao || callsign,
           codeshare: item.flight?.codeshared?.flight_iata?.toUpperCase() ?? null,
           status: String(item.flight_status ?? 'active').toUpperCase(),
           aircraftReg: item.aircraft?.registration ?? null,
-          aircraftModel: item.aircraft?.icao || item.aircraft?.iata || selectedFlight.aircraftType || null,
+          aircraftModel: item.aircraft?.icao || item.aircraft?.iata || selectedType || null,
           depAirport: item.departure?.airport ?? 'Origin',
           depIata: item.departure?.iata ?? '---',
           depIcao: item.departure?.icao ?? '----',
@@ -173,7 +177,7 @@ export function useFlightSchedule(selectedFlight: FlightState | null) {
     return () => {
       cancelled = true;
     };
-  }, [selectedFlight]);
+  }, [selectedCallsign, selectedCountry, selectedType]);
 
   return { liveSchedule: schedule, loadingSchedule: loading };
 }

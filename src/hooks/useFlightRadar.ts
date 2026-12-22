@@ -138,27 +138,11 @@ export function useFlightRadar(sectorId: SectorId) {
     };
 
     fetchFlights();
-    const pollTimer = window.setInterval(fetchFlights, 12000);
-
-    // 1s dead-reckoning step so flights glide continuously between polls
-    const driftTimer = window.setInterval(() => {
-      setFlights((prev) =>
-        prev.map((f) => {
-          const rad = (f.headingDeg * Math.PI) / 180;
-          const degPerSec = (f.velocityMs / 111320) * 2.5;
-          return {
-            ...f,
-            lat: Math.max(-85, Math.min(85, f.lat + Math.cos(rad) * degPerSec)),
-            lon: ((f.lon + 180 + Math.sin(rad) * degPerSec) % 360) - 180,
-          };
-        })
-      );
-    }, 1000);
+    const pollTimer = window.setInterval(fetchFlights, 15000);
 
     return () => {
       active = false;
       window.clearInterval(pollTimer);
-      window.clearInterval(driftTimer);
     };
   }, [sectorId]);
 
