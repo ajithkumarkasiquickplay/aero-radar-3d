@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: #0F0D0C;
+  color: #F5EFE6;
+  font-family: 'Inter', system-ui, sans-serif;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: #0F0D0C;
+}
+
+/* Subtle 1px retro-tech architectural grid overlay */
+.telemetry-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 239, 230, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 239, 230, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 12s linear infinite;
+}
+
+/* Custom range slider for Grind Size Dial */
+input[type='range'].grind-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].grind-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C86D51 0%, rgba(245, 239, 230, 0.2) 100%);
+}
+
+input[type='range'].grind-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #F5EFE6;
+  border: 2px solid #C86D51;
+  box-shadow: 0 0 16px rgba(200, 109, 81, 0.65);
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].grind-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type='range'].grind-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C86D51 0%, rgba(245, 239, 230, 0.2) 100%);
+}
+
+input[type='range'].grind-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #F5EFE6;
+  border: 2px solid #C86D51;
+  box-shadow: 0 0 16px rgba(200, 109, 81, 0.65);
+}
