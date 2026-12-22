@@ -12,10 +12,11 @@ export function EarthRadar({ globeMode }: EarthRadarProps) {
   const starsRef = useRef<THREE.Points>(null);
   const sweepRef = useRef<THREE.Group>(null);
 
+  const base = import.meta.env.BASE_URL;
   const [dayMap, nightMap, bumpMap] = useLoader(THREE.TextureLoader, [
-    '/textures/earth-day.jpg',
-    '/textures/earth-night.jpg',
-    '/textures/earth-topology.png',
+    `${base}textures/earth-day.jpg`,
+    `${base}textures/earth-night.jpg`,
+    `${base}textures/earth-topology.png`,
   ]);
 
   const starPositions = useMemo(() => {

@@ -82,7 +82,9 @@ export function useFlightRadar(sectorId: SectorId) {
 
     const fetchFlights = async () => {
       try {
-        const base = '/api/opensky';
+        const base = import.meta.env.DEV
+          ? '/api/opensky'
+          : 'https://opensky-network.org/api/states/all';
         const url = sector.bounds
           ? `${base}?lamin=${sector.bounds.lamin}&lomin=${sector.bounds.lomin}&lamax=${sector.bounds.lamax}&lomax=${sector.bounds.lomax}`
           : base;
